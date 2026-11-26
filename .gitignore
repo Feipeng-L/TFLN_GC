@@ -1,0 +1,16 @@
+# Lumerical simulation binaries (excluded per user request)
+*.fsp
+*.fsp.orig
+test1/fsp/_*
+
+# Archives & large binary bundles
+*.7z
+*.zip
+
+# Python & IDE environments
+__pycache__/
+*.py[cod]
+.venv*/
+.idea/
+.cache/
+.uv-cache/

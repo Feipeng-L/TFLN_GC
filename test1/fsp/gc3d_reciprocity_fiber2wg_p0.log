@@ -1,0 +1,116 @@
+All processes are communicating and ready to proceed to simulation...
+CPU threads per process: 8
+Ansys Lumerical 2026 R1 FDTD Solver Version 8.35.4413 (Windows 64bit)
+ expires (month/day/year): 12/31/2035
+using config file: Ansys Licensing set with ANSYSLMD_LICENSE_FILE
+license host: 1055@localhost
+current time: Thu Nov 26 18:37:44 2026
+Running on host: LAPTOP-7MFLMRL5
+host available memory (GiB) 4.235
+
+All processes are communicating and ready to proceed to simulation...
+Running fsp file: D:\Program Files\ANSYS Inc\v261\Lumerical\bin\fdtd-engine-msmpi.exe -t 8 -remote D:/pic design/TFLN_GC/test1/fsp/gc3d_reciprocity_fiber2wg.fsp
+Estimate of memory required: 3.197 GiB
+
+All processes are communicating and ready to proceed to simulation...
+number of processors is 1
+processors are distributed as: 1x1x1
+Peak CPU memory used by end of initialization: 0.081147 GiB
+Running 3D Simulation
+Starting meshing
+Simulation size in gridpoints: 832 x 141 x 298
+Refined 0 mesh cells (0.000000%)
+Completed meshing!
+Meshing complete in 27.671875 seconds of CPU time
+24% initialized.
+33% initialized.
+Starting meshing
+Simulation size in gridpoints: 832 x 141 x 298
+Refined 0 mesh cells (0.000000%)
+Completed meshing!
+Meshing complete in 27.796875 seconds of CPU time
+57% initialized.
+66% initialized.
+Starting meshing
+Simulation size in gridpoints: 832 x 141 x 298
+Refined 0 mesh cells (0.000000%)
+Completed meshing!
+Meshing complete in 26.703125 seconds of CPU time
+90% initialized.
+99% initialized.
+finished material properties
+Meshing Time: 88.400310 seconds, Init Electrical Material Time: 6.459494 seconds, Init Magnetic Material Time: 0.211759
+Using selected optimization level: 2
+Selecting 3d kernel for splitFieldDirection=0 and optLevel=2
+100% initialized.
+-----------------------------------------
+Beginning initialization of 3D Simulation
+Starting to add sources to simulation
+Adding 3D Gaussian source propagating in Y
+Starting to add boundary conditions to simulation
+Adding 3D PML BC
+Adding 3D PML BC
+Adding 3D PML BC
+Adding 3D PML BC
+Adding 3D PML BC
+Adding 3D PML BC
+Starting to add monitors to Simulation
+Adding analysis monitor
+Adding 3D DFT monitor
+Adding 3D DFT monitor
+Finished initialization of 3D Simulation
+-----------------------------------------
+Peak CPU memory used by end of meshing: 5.150113 GiB
+All processes are communicating and ready to proceed to simulation...
+Starting 16959 total iterations
+0.141517% complete. Elapsed simulation time: 1.41517e-15 secs. Max time remaining: 1 hr, 50 mins, 43 secs. Auto Shutoff: 1
+1.15572% complete. Elapsed simulation time: 1.15572e-14 secs. Max time remaining: 1 hr, 51 mins, 9 secs. Auto Shutoff: 1
+2.16993% complete. Elapsed simulation time: 2.16993e-14 secs. Max time remaining: 1 hr, 49 mins, 44 secs. Auto Shutoff: 1
+3.18414% complete. Elapsed simulation time: 3.18414e-14 secs. Max time remaining: 1 hr, 48 mins, 15 secs. Auto Shutoff: 1
+4.19835% complete. Elapsed simulation time: 4.19835e-14 secs. Max time remaining: 1 hr, 47 mins, 4 secs. Auto Shutoff: 1
+5.21255% complete. Elapsed simulation time: 5.21255e-14 secs. Max time remaining: 1 hr, 45 mins, 54 secs. Auto Shutoff: 1
+6.22676% complete. Elapsed simulation time: 6.22676e-14 secs. Max time remaining: 1 hr, 44 mins, 40 secs. Auto Shutoff: 1
+7.24097% complete. Elapsed simulation time: 7.24097e-14 secs. Max time remaining: 1 hr, 43 mins, 32 secs. Auto Shutoff: 1
+8.25518% complete. Elapsed simulation time: 8.25518e-14 secs. Max time remaining: 1 hr, 42 mins, 21 secs. Auto Shutoff: 1
+9.26938% complete. Elapsed simulation time: 9.26938e-14 secs. Max time remaining: 1 hr, 41 mins, 13 secs. Auto Shutoff: 1
+10.2836% complete. Elapsed simulation time: 1.02836e-13 secs. Max time remaining: 1 hr, 40 mins, 4 secs. Auto Shutoff: 1
+11.2978% complete. Elapsed simulation time: 1.12978e-13 secs. Max time remaining: 1 hr, 38 mins, 55 secs. Auto Shutoff: 1
+12.312% complete. Elapsed simulation time: 1.2312e-13 secs. Max time remaining: 1 hr, 37 mins, 50 secs. Auto Shutoff: 1
+13.3262% complete. Elapsed simulation time: 1.33262e-13 secs. Max time remaining: 1 hr, 36 mins, 41 secs. Auto Shutoff: 1
+14.3404% complete. Elapsed simulation time: 1.43404e-13 secs. Max time remaining: 1 hr, 35 mins, 31 secs. Auto Shutoff: 1
+15.3428% complete. Elapsed simulation time: 1.53428e-13 secs. Max time remaining: 1 hr, 34 mins, 27 secs. Auto Shutoff: 1
+16.357% complete. Elapsed simulation time: 1.6357e-13 secs. Max time remaining: 1 hr, 33 mins, 26 secs. Auto Shutoff: 0.369852
+17.3713% complete. Elapsed simulation time: 1.73713e-13 secs. Max time remaining: 1 hr, 32 mins, 18 secs. Auto Shutoff: 0.322006
+18.3855% complete. Elapsed simulation time: 1.83855e-13 secs. Max time remaining: 1 hr, 31 mins, 11 secs. Auto Shutoff: 0.288396
+19.3997% complete. Elapsed simulation time: 1.93997e-13 secs. Max time remaining: 1 hr, 30 mins, 7 secs. Auto Shutoff: 0.203985
+20.4139% complete. Elapsed simulation time: 2.04139e-13 secs. Max time remaining: 1 hr, 28 mins, 59 secs. Auto Shutoff: 0.118746
+21.4281% complete. Elapsed simulation time: 2.14281e-13 secs. Max time remaining: 1 hr, 27 mins, 50 secs. Auto Shutoff: 0.0823546
+22.4423% complete. Elapsed simulation time: 2.24423e-13 secs. Max time remaining: 1 hr, 26 mins, 42 secs. Auto Shutoff: 0.0354721
+23.4565% complete. Elapsed simulation time: 2.34565e-13 secs. Max time remaining: 1 hr, 25 mins, 36 secs. Auto Shutoff: 0.0124477
+24.4707% complete. Elapsed simulation time: 2.44707e-13 secs. Max time remaining: 1 hr, 24 mins, 30 secs. Auto Shutoff: 0.00677925
+25.4849% complete. Elapsed simulation time: 2.54849e-13 secs. Max time remaining: 1 hr, 23 mins, 47 secs. Auto Shutoff: 0.002143
+26.4873% complete. Elapsed simulation time: 2.64873e-13 secs. Max time remaining: 1 hr, 23 mins, 56 secs. Auto Shutoff: 0.000852602
+27.5015% complete. Elapsed simulation time: 2.75015e-13 secs. Max time remaining: 1 hr, 23 mins, 13 secs. Auto Shutoff: 0.000463425
+28.5157% complete. Elapsed simulation time: 2.85157e-13 secs. Max time remaining: 1 hr, 22 mins, 30 secs. Auto Shutoff: 0.000357405
+29.5299% complete. Elapsed simulation time: 2.95299e-13 secs. Max time remaining: 1 hr, 21 mins, 48 secs. Auto Shutoff: 0.00022785
+30.5324% complete. Elapsed simulation time: 3.05324e-13 secs. Max time remaining: 1 hr, 21 mins, 4 secs. Auto Shutoff: 0.000143415
+31.5348% complete. Elapsed simulation time: 3.15348e-13 secs. Max time remaining: 1 hr, 20 mins, 47 secs. Auto Shutoff: 0.000107177
+32.5549% complete. Elapsed simulation time: 3.25549e-13 secs. Max time remaining: 1 hr, 20 mins, 2 secs. Auto Shutoff: 5.14305e-05
+100% complete. Max time remaining: 0 mins, 0 secs. Auto Shutoff: 3.55035e-05
+Early termination of simulation, the autoshutoff criteria are satisfied.
+Completed 5565 iterations, or 3.281433e-13s of Simulation Time
+Process 0 starting to collect data
+    collecting monitor data
+    collecting source data
+Finished collecting data
+Simulation completed successfully at: Thu Nov 26 19:18:17 2026
+Peak CPU memory used in the simulation (GiB): 5.150113
+Overall wall time measurements in seconds: 2434.225399
+  time to mesh and initialize: 96.321899
+  time to run FDTD simulation: 2336.390620
+  time to checkpoint simulation: 0.000000
+  time to finalize data and save to files: 0.790859
+  miscellaneous time: 0.721972
+  FDTD solver speed on process 0 (Mnodes/s): 83.268054
+  total FDTD solver speed on 1 processes (Mnodes/s): 83.268054
+

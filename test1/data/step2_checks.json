@@ -1,0 +1,95 @@
+{
+  "check_2a_reciprocity": {
+    "eta_wg2fiber": 0.446266072871176,
+    "eta_fiber2wg": 0.44524440794322295,
+    "angle_theta_used_deg": -29.183333333333337,
+    "t_forward_spurious": 5.093560161890552e-09,
+    "abs_diff": 0.0010216649279530254,
+    "passed": true
+  },
+  "check_2b_energy_and_shutoff": {
+    "status": 2,
+    "T_up": 0.5968731007408788,
+    "T_down_Si": 0.32657733097534436,
+    "R_back": 0.023630478646531807,
+    "T_thru": 0.01335128216934985,
+    "energy_sum": 0.9604321925321049,
+    "p_mon_integral_vs_T_diff": 1.1102230246251565e-16,
+    "passed": true
+  },
+  "check_2c_mesh_convergence": {
+    "eta_20nm_pva": 0.446266072871176,
+    "theta_20nm_pva_deg": 29.183333333333337,
+    "eta_15nm_pva": 0.4448408610394985,
+    "theta_15nm_pva_deg": 29.103846153846153,
+    "eta_10nm_stair": 0.4326842925081114,
+    "theta_10nm_stair_deg": 29.84230769230769,
+    "eta_30_25nm_stair": 0.42645293855580046,
+    "theta_30_25nm_stair_deg": 30.769230769230766,
+    "delta_theta_staircase_vs_pva_deg": 1.5858974358974294,
+    "conformal_30_25nm": {
+      "supported": true,
+      "status": 2,
+      "eta": 0.4486103844568062,
+      "theta_deg": 29.253846153846155,
+      "delta_eta_vs_20nm_pva": 0.002344311585630199,
+      "delta_theta_vs_20nm_pva": 0.0705128205128176
+    },
+    "delta_10nm": 0.013581780363064566,
+    "delta_15nm_pva": 0.0014252118316774864,
+    "passed": true
+  },
+  "check_2d_geometry_audit": {
+    "cad_vertex_readback_err_m": 0.0,
+    "box_um": 4.7,
+    "no_au_mirror": true,
+    "n_teeth": 18,
+    "n_trenches": 17,
+    "min_tooth_top_nm": 181.0,
+    "max_tooth_top_nm": 424.9759825598469,
+    "min_gap_top_nm": 295.0,
+    "min_gap_floor_nm": 64.05989232414971,
+    "min_tooth_floor_nm": 411.94010767585024,
+    "first_trench_start_um": 0.35,
+    "last_foot_um": 12.80556062043486,
+    "polygon_area_um2": 9.964116338681071,
+    "passed": true
+  },
+  "check_2e_broadband_and_tolerance": {
+    "eta_1038nm": 0.446266072871176,
+    "theta_opt_deg": 29.183333333333337,
+    "x_f_opt_um": 4.625,
+    "peak_eta": 0.45192997075749936,
+    "peak_nm": 1041.0000000000002,
+    "bw_1db_nm": 26.999999999999773,
+    "bw_3db_nm": 46.999999999999886,
+    "tolerance_x": {
+      "-1.0um": 0.4174648184622627,
+      "-0.5um": 0.4389365861375166,
+      "+0.0um": 0.446266072871176,
+      "+0.5um": 0.4392736339926023,
+      "+1.0um": 0.41907275646619935
+    },
+    "tolerance_theta": {
+      "-1.0deg": 0.4313859107647383,
+      "-0.5deg": 0.4424072550106978,
+      "+0.0deg": 0.446266072871176,
+      "+0.5deg": 0.44289890283163963,
+      "+1.0deg": 0.43257288213473716
+    },
+    "passed": true
+  },
+  "check_2f_sellmeier_dispersion": {
+    "1013nm": {
+      "eta_exact_sellmeier": 0.19764958579511957,
+      "eta_1038_ref": 0.20279181066628668,
+      "abs_diff": 0.0051422248711671115
+    },
+    "1063nm": {
+      "eta_exact_sellmeier": 0.26987624563827917,
+      "eta_1038_ref": 0.28016349511778493,
+      "abs_diff": 0.010287249479505767
+    },
+    "passed": true
+  }
+}

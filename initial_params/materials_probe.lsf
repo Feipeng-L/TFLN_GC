@@ -1,0 +1,97 @@
+## ============================================================================
+## materials_probe.lsf —— 材料 API 自诊断（只读，不修改任何工程文件）
+## ============================================================================
+## 用途：当 GC_initial_params.lsf 报 "Failed to create material of type ..."
+##       之类错误时，运行本脚本，它会打印出**当前版本实际接受的材料模型类型名**，
+##       以及改名、各向异性、回读分别是否成功。
+##
+## 在 MODE 的 Script File Editor 里粘贴运行即可（不需要打开任何工程）。
+## 把打印结果发我，我按实际类型名把 GC_initial_params.lsf 定死。
+## ============================================================================
+
+?("==================== 材料 API 诊断 ====================");
+
+## 1) 列出当前版本支持的材料模型类型（addmaterial 不带参数即打印列表）
+?("");
+?("--- 1) addmaterial() 支持的类型列表 ---");
+try {
+    type_list = addmaterial();
+    ?(type_list);
+}
+catch(errMsg) {
+    ?("!!! try/catch 语法或 addmaterial() 有问题: " + errMsg);
+}
+
+## 2) 逐个尝试常见类型名，看哪个能成功
+?("");
+?("--- 2) 逐个尝试常见类型名 ---");
+candidates = ["Dielectric", "Anisotropic", "Sampled data", "Sampled 3D data",
+              "Object defined dielectric", "Debye", "Lorentz", "Drude"];
+for (i = 1:length(candidates)) {
+    tname = candidates(i);
+    try {
+        nm = addmaterial(tname);
+        ?("  [OK]   \"" + tname + "\" -> 新建材料 \"" + nm + "\"");
+        deletematerial(nm);
+    }
+    catch(errMsg) {
+        ?("  [FAIL] \"" + tname + "\" -> " + errMsg);
+    }
+}
+
+## 3) 验证"改名 + 各向异性 + 回读"这条链路
+?("");
+?("--- 3) 改名 / 各向异性 / 回读 ---");
+probe_name = "probe_LN_aniso";
+try {
+    old = getmaterial(probe_name, "name");
+    if (length(old) > 0) { deletematerial(probe_name); }
+    n1 = addmaterial("Dielectric");
+    ?("  addmaterial(\"Dielectric\") -> " + n1);
+    setmaterial(n1, "name", probe_name);
+    ?("  改名后 getmaterial(name) = " + getmaterial(probe_name, "name"));
+    setmaterial(probe_name, "Anisotropic", 1);
+    setmaterial(probe_name, "Refractive Index", [2.2338, 2.1574, 2.2338]);
+    nread = getmaterial(probe_name, "Refractive Index");
+    ?("  各向异性折射率回读 = " + num2str(nread) + "  (length = " + num2str(length(nread)) + ")");
+    ## 注意：Lumerical 脚本没有 && 与 !，必须用嵌套 if
+    if (length(nread) == 3) {
+        if (abs(nread(2) - 2.1574) < 1e-3) {
+            ?("  [OK] 材料库方式可用，竖直分量正确。");
+        } else {
+            ?("  [!!] 竖直分量不对，应改用对象级 permittivity 或交换轴序。");
+        }
+    } else {
+        ?("  [!!] 回读不是 3 分量，材料库方式不可靠，应改用对象级 permittivity。");
+    }
+    deletematerial(probe_name);
+    ?("  已清理探针材料。");
+}
+catch(errMsg) {
+    ?("  [FAIL] 链路失败: " + errMsg);
+}
+
+## 4) 验证 FDE 里的矩形是否支持对象级 permittivity
+?("");
+?("--- 4) FDE 矩形是否支持对象级 permittivity ---");
+try {
+    switchtolayout;
+    addfde;
+    addrect;
+    set("name", "probe_rect");
+    set("x", 0); set("x span", 2e-6);
+    set("y", 0.2e-6); set("y span", 0.4e-6);
+    set("material", "<Object defined dielectric>");
+    set("permittivity", [2.2338^2, 2.1574^2, 2.2338^2]);
+    pk = getnamed("probe_rect", "permittivity");
+    ?("  对象级 permittivity 回读 = " + num2str(pk) + "  -> [OK] 可用");
+    select("probe_rect");
+    delete;
+}
+catch(errMsg) {
+    ?("  [FAIL] 对象级 permittivity 不可用: " + errMsg);
+}
+
+?("");
+?("==================== 诊断结束 ====================");
+?("请把上面全部输出发给我。");

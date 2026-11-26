@@ -1,0 +1,34 @@
+{
+  "n_effective_params" :
+  {
+    "_complex" : false,
+    "_data" :
+    [
+      [
+        1.7541957102449832,
+        1.9758186360899165,
+        2.0e-07,
+        2.0e-07,
+        1.0380000000000001e-06
+      ]
+    ],
+    "_size" : [ 1, 5 ],
+    "_type" : "matrix"
+  },
+  "meta" :
+  {
+    "source" : "analytic-slab (ln_slab_neff.py)",
+    "note" : "400 nm x-cut LiNbO3 / 200 nm etch / 1038 nm / TE(n_e=2.1574). Regenerate in MODE with GC_initial_params.lsf for the FDE value.",
+    "lambda_c" : 1.0380000000000001e-06,
+    "height" : 4.0e-07,
+    "etch_depth" : 2.0e-07,
+    "box_sio2" : 3.0e-06,
+    "theta_tilt_deg" : 30.0,
+    "polarization" : "TE",
+    "n_ln_o" : 2.2338,
+    "n_ln_e" : 2.1574,
+    "n_sio2" : 1.4499,
+    "n_top" : 1.0,
+    "param_order" : "[neff_thin, neff_thick, height, etch_depth, lambda_c]"
+  }
+}

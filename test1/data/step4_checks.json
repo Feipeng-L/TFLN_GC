@@ -1,0 +1,33 @@
+{
+  "screenshots": [
+    {
+      "path": "D:\\pic design\\TFLN_GC\\test1\\screenshots\\gui_2d_model.png",
+      "width": 1550,
+      "height": 838,
+      "pixel_std": 105.67115043066948,
+      "passed": true
+    },
+    {
+      "path": "D:\\pic design\\TFLN_GC\\test1\\screenshots\\gui_2d_results.png",
+      "width": 1550,
+      "height": 838,
+      "pixel_std": 56.54609275668716,
+      "passed": true
+    },
+    {
+      "path": "D:\\pic design\\TFLN_GC\\test1\\screenshots\\gui_3d_model.png",
+      "width": 1550,
+      "height": 838,
+      "pixel_std": 102.60225320263629,
+      "passed": true
+    },
+    {
+      "path": "D:\\pic design\\TFLN_GC\\test1\\screenshots\\gui_3d_results.png",
+      "width": 1550,
+      "height": 838,
+      "pixel_std": 56.74363841997739,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

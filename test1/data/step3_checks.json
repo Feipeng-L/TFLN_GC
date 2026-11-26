@@ -1,0 +1,97 @@
+{
+  "check_3a_topology_and_cad": {
+    "n_teeth": 18,
+    "r0_um": 8.077054022915807,
+    "half_angle_deg": 25.0,
+    "taper_start_x_um": 0.8041900951910845,
+    "first_trench_x0_um": 8.427054022915806,
+    "last_tooth_end_x0_um": 20.767144589512736,
+    "max_z_um": 8.783645421949522,
+    "min_floor_gap_center_nm": 64.05989232414971,
+    "min_floor_gap_edge_nm": 53.85727908568233,
+    "n_solids": 18,
+    "all_solids_valid": true,
+    "cad_max_readback_err_m": 0.0,
+    "waveguide_top_nm": 750.0,
+    "waveguide_bottom_nm": 980.9401076758503,
+    "box_um": 4.7,
+    "no_au_mirror": true,
+    "passed": true
+  },
+  "check_3b_input_mode_purity": {
+    "neff": 1.982785758724859,
+    "neff_step1": 1.9840293694835638,
+    "neff_diff_vs_step1": 0.0012436107587048273,
+    "ez_fraction": 0.9935101656423059,
+    "passed": true
+  },
+  "check_3c_shutoff_and_energy": {
+    "status": 2,
+    "T_up_1038": 0.573519502709749,
+    "T_down_1038": 0.37395273751536523,
+    "R_back_1038": 0.0038922603802150806,
+    "T_thru_1038": 0.014163377394489588,
+    "energy_sum_1038": 0.965527877999819,
+    "p_mon_over_src": 0.5735195027097588,
+    "p_mon_diff": 9.769962616701378e-15,
+    "passed": true
+  },
+  "check_3d_reciprocity": {
+    "executed": true,
+    "status": 2,
+    "wall_time_s": 2436.471818447113,
+    "eta_3d_wg2fiber": 0.4061732955851642,
+    "eta_3d_fiber2wg": 0.40153541183994523,
+    "reciprocity_angle_deg": 29.28826353108949,
+    "angle_phi_deg": 90.0,
+    "polarization_angle_deg": 90.0,
+    "t_fwd_spurious": 1.859483093093339e-08,
+    "abs_diff": 0.004637883745218951,
+    "passed": true
+  },
+  "check_3e_mesh_convergence": {
+    "executed": true,
+    "status": 2,
+    "eta_baseline": 0.4061732955851642,
+    "theta_baseline_deg": 29.28826353108949,
+    "eta_refined_26_22_65": 0.4201119102784781,
+    "theta_refined_deg": 29.066048718001568,
+    "abs_diff": 0.013938614693313922,
+    "wall_time_s": 3899.726160764694,
+    "passed": true
+  },
+  "check_3f_2d_vs_3d_and_tolerance": {
+    "eta_2d_1038": 0.446266072871176,
+    "eta_3d_1038": 0.4061732955851642,
+    "eta_3d_1038_in_10_30": 0.4061732955851642,
+    "ratio_3d_over_2d": 0.9101594772193552,
+    "theta_3d_deg": 29.28826353108949,
+    "x_f_opt_um": 12.362377026021699,
+    "z_f_walkoff_um": -7.418412234264237e-05,
+    "wx_meas_um": 3.837326195187639,
+    "wz_meas_um": 3.238540367394594,
+    "bw_1db_nm": 25.0,
+    "tolerance_x": {
+      "-1.0um": 0.3795917349138881,
+      "-0.5um": 0.3994482679477628,
+      "+0.0um": 0.4061732955851642,
+      "+0.5um": 0.3996212616179959,
+      "+1.0um": 0.38086638672234635
+    },
+    "tolerance_z": {
+      "-1.0um": 0.37453644312051737,
+      "-0.5um": 0.3985407545087027,
+      "+0.0um": 0.4061732955851642,
+      "+0.5um": 0.3964722180122445,
+      "+1.0um": 0.3705833983587318
+    },
+    "tolerance_theta": {
+      "-1.0deg": 0.3932921926736088,
+      "-0.5deg": 0.40293313990723884,
+      "+0.0deg": 0.4061732955851642,
+      "+0.5deg": 0.40295816074289426,
+      "+1.0deg": 0.39352333187745897
+    },
+    "passed": true
+  }
+}

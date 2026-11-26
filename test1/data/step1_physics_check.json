@@ -1,0 +1,103 @@
+{
+  "check_1a_sellmeier": {
+    "max_literature_diff": 0.0005067257003710246,
+    "points": {
+      "532nm": {
+        "no": 2.323093274299629,
+        "ref_no": 2.3236,
+        "ne": 2.234150896083909,
+        "ref_ne": 2.2342,
+        "sio2": 1.4607063448921334,
+        "max_diff": 0.0005067257003710246
+      },
+      "1038nm": {
+        "no": 2.233782792320834,
+        "ref_no": 2.2338,
+        "ne": 2.15739425165116,
+        "ref_ne": 2.1574,
+        "sio2": 1.449945745543258,
+        "max_diff": 1.7207679166020284e-05
+      },
+      "1550nm": {
+        "no": 2.2112206478568557,
+        "ref_no": 2.2112,
+        "ne": 2.1380646192162787,
+        "ref_ne": 2.1381,
+        "sio2": 1.444023621703261,
+        "max_diff": 3.538078372145037e-05
+      }
+    },
+    "passed": true
+  },
+  "check_1b_slab_modes": {
+    "mcm_fit": {
+      "ln_max_fit_error": 2.2227335731983544e-06,
+      "sio2_max_fit_error": 9.925787485265403e-07,
+      "ln_1038_no": 2.233782978060292,
+      "ln_1038_ne": 2.1573944150469657,
+      "sio2_1038_n": 1.4499452164028668,
+      "si_1038_n": 3.561411090798844
+    },
+    "slab_modes": {
+      "400nm": {
+        "0deg": {
+          "neff": 1.975443616810063,
+          "ez_fraction": 1.0
+        },
+        "72deg": {
+          "neff": 2.043515048306902,
+          "ez_fraction": 0.9997190209852475
+        },
+        "90deg": {
+          "neff": 2.050999207640487,
+          "ez_fraction": 1.0
+        },
+        "analytical_0deg": 1.9757552235913256,
+        "analytical_90deg": 2.0519359819058236
+      },
+      "200nm": {
+        "0deg": {
+          "neff": 1.753564932778137,
+          "ez_fraction": 1.0
+        },
+        "72deg": {
+          "neff": 1.810598998065021,
+          "ez_fraction": 0.9996801300914687
+        },
+        "90deg": {
+          "neff": 1.8168868192725305,
+          "ez_fraction": 1.0
+        },
+        "analytical_0deg": 1.754211274682272,
+        "analytical_90deg": 1.8196165717016426
+      }
+    },
+    "passed": true
+  },
+  "check_1c_3d_rib_wg": {
+    "rib_top_width_nm": 750.0,
+    "rib_bottom_width_nm": 980.9401076758503,
+    "box_thickness_um": 4.7,
+    "neff": 1.9840293694835638,
+    "ez_fraction": 0.9928314850430345,
+    "lateral_1e2_half_width_um": 0.5000000000000002,
+    "passed": true
+  },
+  "check_1d_self_tests": {
+    "overlap": {
+      "self_overlap_2d": 1.0,
+      "self_overlap_3d": 0.9999999999999998,
+      "passed": true
+    },
+    "geometry_18teeth": {
+      "n_teeth_2d": 18,
+      "n_trenches_2d": 17,
+      "min_gap_floor_nm": 189.0598923241497,
+      "polygon_area_um2": 10.084145188432737,
+      "test_solid_volume_um3": 0.7132521067015843,
+      "test_solid_triangles": 12,
+      "passed": true
+    },
+    "passed": true
+  }
+}

@@ -1,0 +1,287 @@
+## ============================================================================
+## GC_initial_params.lsf  ——  薄膜铌酸锂 (x-cut LiNbO3) 光栅耦合器初始参数
+## ============================================================================
+## 由 Test12 (SiCOI) 的同名脚本改造而来：
+##     SiC 310 nm / 刻蚀 310 nm / 914 nm  ->  LiNbO3 400 nm / 刻蚀 200 nm / 1038 nm
+##
+## 本脚本是 **自包含** 的：不依赖 pid_grating_coupler_preliminary_design.lms
+## 里的对象是否改名/改材料，直接新建 FDE 求解器与材料，再输出 n_effective_params.json。
+## 这样可避免"旧工程里 thick_sic / SiC 等对象名对不上"导致的中断。
+##
+## 用法：在 MODE 中打开本文件所在的 initial_params 目录后运行；
+##      也可以直接在本工程的 Script File Editor 里粘贴运行。
+## ============================================================================
+
+clear;
+current_dir = pwd;
+
+## ---------------------------------------------------------------------------
+## 1. 设计参数
+## ---------------------------------------------------------------------------
+lambda_c   = 1.038e-6;    # 高斯光束中心波长 1038 nm
+h_film     = 400e-9;      # 薄膜铌酸锂厚度 400 nm
+etch_depth = 200e-9;      # 刻蚀深度 200 nm  -> 槽底剩余 200 nm
+h_box      = 3e-6;        # SiO2 BOX 厚度 3 µm
+pol        = "TE";        # TE: 光轴竖直(x-cut)，E 平行光轴 -> n_e
+mode_num   = 1;           # 竖直方向只有基模；FDE 按 neff 从高到低排序，1 即基模
+
+## x-cut LiNbO3 在 1038 nm 的折射率（Sellmeier，与 initial_params.py 一致）
+n_o = 2.2338;             # 寻常光（面内，垂直光轴）
+n_e = 2.1574;             # 非常光（竖直，平行光轴）
+n_sio2 = 1.4499;
+n_air  = 1.0;
+
+## ---------------------------------------------------------------------------
+## 2. 解析色散公式（用于自检：无模式/结果离谱时可以马上看出来）
+## ---------------------------------------------------------------------------
+## n^2 = A1 + A2/(lam_um^2 - A3) - A4*lam_um^2
+lam_um = lambda_c*1e6;
+no_sellmeier = sqrt(4.9048 + 0.11768/(lam_um^2 - 0.04750) - 0.027169*lam_um^2);
+ne_sellmeier = sqrt(4.5820 + 0.099169/(lam_um^2 - 0.044432) - 0.021950*lam_um^2);
+?("Sellmeier 核对 (1038 nm): n_o = " + num2str(no_sellmeier) + ", n_e = " + num2str(ne_sellmeier));
+
+## 平板波导基模截止厚度（空气上包层 / SiO2 衬底），用于判断槽底是否还导模
+## V = k0*t*sqrt(n_f^2-n_s^2) > atan(sqrt((n_s^2-n_c^2)/(n_f^2-n_s^2)))
+n_f = n_e;
+if (pol == "TM") { n_f = n_o; }
+V_crit = atan(sqrt((n_sio2^2 - n_air^2)/(n_f^2 - n_sio2^2)));
+t_cutoff = V_crit/(2*pi/lambda_c)/sqrt(n_f^2 - n_sio2^2);
+?("基模截止厚度 = " + num2str(t_cutoff*1e9) + " nm; 槽底剩余厚度 = " + num2str((h_film-etch_depth)*1e9) + " nm");
+
+## ---------------------------------------------------------------------------
+## 3. x-cut LiNbO3 各向异性折射率
+##    x-cut: 光轴 (Z 晶轴) 平行芯片法线 y，因此
+##      eps_y = n_e^2（竖直/平行光轴，TE 用），eps_x = eps_z = n_o^2（面内，TM 用）
+##    若改用 z-cut，把 n_o 与 n_e 对调即可。
+##
+##    【API 要点】addmaterial() 的参数是**材料模型类型**（如 "Dielectric"），
+##    不是材料名！写成 addmaterial("LiNbO3_xcut_1038") 会报
+##        Failed to create material of type LiNbO3_xcut_1038
+##    正确做法：先用合法类型新建，再用 setmaterial 把它改名并设置属性。
+##    若当前版本不支持改名，则退回对象级定义。
+##
+##    定义方式（按顺序尝试，第一个成功的生效），末尾回读确认：
+##      方法 1：材料库 addmaterial("Dielectric") + setmaterial 改名 + 各向异性
+##      方法 2：对象级 <Object defined dielectric> + permittivity
+##              （部分求解器/对象类型没有 permittivity 属性，会报
+##               "the requested property 'permittivity' was not found"）
+##      方法 3：各向同性 index = n_e（最后手段，结果仍然可用但忽略双折射）
+##
+##    !! 注意：Lumerical 的 permittivity 分量在"轴1/轴2/轴3"下的排序并不保证
+##       等于 x/y/z。所以下面会回读确认，若发现取反请交换 n_inplane / n_vert。
+## ---------------------------------------------------------------------------
+if (pol == "TE") {
+    n_vert = n_e; n_inplane = n_o;
+} else {
+    n_vert = n_o; n_inplane = n_e;
+}
+mat_name = "LiNbO3_xcut_1038";
+mat_method = "";
+use_object_dielectric = 0;
+?("各向异性折射率: 面内(TM) " + num2str(n_inplane) + ", 竖直(TE) " + num2str(n_vert));
+
+## ---------------------------------------------------------------------------
+## 方法 1：材料库（正确的 addmaterial 用法）
+## 先清掉可能残留的同名材料，避免重复添加报错
+## ---------------------------------------------------------------------------
+old_mat = getmaterial(mat_name, "name");
+if (length(old_mat) > 0) {
+    deletematerial(mat_name);
+    ?("已删除同名残留材料 " + mat_name);
+}
+
+mat_try_ok = 0;
+n_read = [];
+try {
+    default_name = addmaterial("Dielectric");     # 参数是"材料模型类型"，不是材料名！
+    setmaterial(default_name, "name", mat_name);  # 再改名为我们要的名字
+    setmaterial(mat_name, "Anisotropic", 1);
+    setmaterial(mat_name, "Refractive Index", [n_inplane, n_vert, n_inplane]);
+    n_read = getmaterial(mat_name, "Refractive Index");
+    mat_try_ok = 1;
+}
+catch(errMsg) {
+    ?("警告: 材料库方式不可用 -> " + errMsg);
+    ?("       （若提示类型名不对，可用 addmaterial() 打印当前版本支持的类型列表）");
+}
+
+## 判断全部放在 try 之外：try 块里只放简单语句，语法上最保险。
+## 注意 Lumerical 脚本没有 && / || / !，用嵌套 if 与 == 0 比较代替。
+mat_ok = 0;
+n_len = 0;
+if (mat_try_ok == 1) {
+    n_len = length(n_read);
+}
+if (n_len == 3) {
+    ?("材料库回读: n = [" + num2str(n_read(1)) + ", " + num2str(n_read(2)) + ", " + num2str(n_read(3)) + "]");
+    if (abs(n_read(2) - n_vert) < 1e-3) {
+        mat_ok = 1;
+        mat_method = "1: 材料库（addmaterial Dielectric + 改名 + 各向异性）";
+        ?("竖直分量正确 -> 使用材料库各向异性材料 " + mat_name);
+    } else {
+        ?("警告: 竖直分量读到 " + num2str(n_read(2)) + "，预期 " + num2str(n_vert) + " -> 改试对象级定义。");
+    }
+}
+
+if (mat_ok == 0) {
+    mat_name = "<Object defined dielectric>";
+    use_object_dielectric = 1;
+    mat_method = "2: 对象级 permittivity";
+    ?("改用对象级定义: material = " + mat_name);
+}
+
+## ---------------------------------------------------------------------------
+## 4. 建立 FDE 求解器与三层结构（x-y 面，传播方向 x，y 为薄膜法线）
+## ---------------------------------------------------------------------------
+switchtolayout;
+addfde;
+
+## FDE 求解区域：包住薄膜并留出足够的倏逝场范围
+## （必须在建 index 监视器之前设好，否则 runanalysis 没有可用的求解区）
+setnamed("FDE", "x", 0);
+setnamed("FDE", "x span", 4e-6);
+setnamed("FDE", "y", h_film/2);
+setnamed("FDE", "y span", 2.5e-6);
+setnamed("FDE", "wavelength", lambda_c);
+setnamed("FDE", "solver type", "2D X normal");   # 2D: x-y 截面，模式沿 x 传播
+
+## 衬底与 BOX
+addrect;
+set("name", "Si substrate");
+set("x", 0); set("x span", 6e-6);
+set("y", -h_box - 0.5e-6); set("y span", 1e-6);
+set("material", "Si (Silicon) - Palik");
+
+addrect;
+set("name", "SiO2 BOX");
+set("x", 0); set("x span", 6e-6);
+set("y", -h_box/2); set("y span", h_box);
+set("material", "SiO2 (Glass) - Palik");
+
+eps_vec = [n_inplane^2, n_vert^2, n_inplane^2];
+
+## 厚区平板：完整 400 nm 薄膜（对应光栅齿顶/输出波导区）
+addrect;
+set("name", "LN_thick");
+set("x", 0); set("x span", 6e-6);
+set("y", h_film/2); set("y span", h_film);
+set("material", mat_name);
+if (use_object_dielectric) {
+    set("permittivity", eps_vec);
+}
+
+## 薄区平板：槽底剩余 200 nm（与上面的矩形共用同一个底面 y=0）
+addrect;
+set("name", "LN_thin");
+set("x", 0); set("x span", 6e-6);
+set("y", (h_film-etch_depth)/2); set("y span", h_film-etch_depth);
+set("material", mat_name);
+if (use_object_dielectric) {
+    set("permittivity", eps_vec);
+}
+
+## 回读确认：用 index 监视器读取求解区里实际生效的折射率张量。
+## getresult() 只对监视器有效，所以画一个监视器在 FDE 区域上。
+select("index_monitor");
+delete;
+addindex;
+set("name", "index_monitor");
+set("monitor type", "2D X-normal");
+set("x", 0);
+set("y", h_film/2);
+set("y span", 1.5e-6);
+set("z", 0);
+set("z span", 1e-6);
+set("override global monitor settings", 1);
+
+runanalysis;
+n_dist = getresult("index_monitor", "index");
+n_y_read = max(pinch(n_dist.index_y));
+n_c_read = max(pinch(n_dist.index_x));
+?("折射率张量回读（求解区内最大值）: 面内 = " + num2str(n_c_read) + ", 竖直 = " + num2str(n_y_read));
+if (abs(n_y_read - n_vert) < 5e-3) {
+    ?("[OK] 竖直方向取到的是 " + num2str(n_vert) + "，与 TE/x-cut 的预期一致。");
+} else {
+    ?("!!! 竖直方向取到的是 " + num2str(n_y_read) + "，而预期是 " + num2str(n_vert) + "。");
+    ?("!!! 说明介电常数的轴序与我们假设的不同，请交换 n_inplane 与 n_vert 后重跑。");
+}
+
+## 干净起见，把材料核对用的监视器删掉，避免干扰后续观察
+select("index_monitor");
+delete;
+
+## ---------------------------------------------------------------------------
+## 5. 求有效折射率
+## ---------------------------------------------------------------------------
+setanalysis("wavelength", lambda_c);
+
+## 5.1 薄区（槽底）：关掉厚区矩形，只留 200 nm 平板
+switchtolayout;
+setnamed("LN_thick", "enabled", 0);
+setnamed("LN_thin", "enabled", 1);
+findmodes;
+neff_thin = real(getresult("FDE::data::mode"+num2str(mode_num), "neff"));
+?("neff_thin (剩余 " + num2str((h_film-etch_depth)*1e9) + " nm) = " + num2str(neff_thin));
+
+## 5.2 厚区（齿顶/波导）：换成完整 400 nm 平板
+switchtolayout;
+setnamed("LN_thick", "enabled", 1);
+setnamed("LN_thin", "enabled", 0);
+findmodes;
+neff_thick = real(getresult("FDE::data::mode"+num2str(mode_num), "neff"));
+?("neff_thick (完整 " + num2str(h_film*1e9) + " nm) = " + num2str(neff_thick));
+
+## 恢复结构，方便在 GUI 里查看
+switchtolayout;
+setnamed("LN_thick", "enabled", 1);
+setnamed("LN_thin", "enabled", 1);
+
+## ---------------------------------------------------------------------------
+## 6. 自检：用光栅相位匹配公式估算周期（与 initial_params.py 的 a/b 一致）
+## ---------------------------------------------------------------------------
+theta_deg = 10;                                  # 入射角（与 opt.py 的 theta_deg 对应）
+n_bg = n_air;                                    # 光栅上方为空气
+a_param = neff_thin - n_bg*sin(theta_deg*pi/180);  # 薄区相位失配
+b_param = neff_thick - neff_thin;                  # 刻蚀带来的调制
+F = 0.42;                                        # 参考占空比（与 initial_params.py 的 F0 一致）
+Lambda_ref = lambda_c/(a_param + F*b_param);
+?("a = " + num2str(a_param) + ", b = " + num2str(b_param));
+?("预计周期 (F=" + num2str(F) + ", theta=" + num2str(theta_deg) + "deg) = " + num2str(Lambda_ref*1e9) + " nm");
+
+## 侧壁倾角约束提示：侧壁只存在于刻蚀段内，横向偏移 delta = etch*tan(theta)。
+## 齿顶宽与槽顶宽都需要 > 2*delta，因此 theta 存在上限：
+##   tan(theta) < Lambda/(4*etch)  =>  theta < 37.8°（Lambda ~620 nm, etch 200 nm）
+## 原始要求的 60° 会让齿或槽在槽底退化，不可行；这里默认取 30°。
+theta_tilt = 30;
+delta_nm = etch_depth*tan(theta_tilt*pi/180)*1e9;
+?("侧壁倾角 " + num2str(theta_tilt) + "°: delta = " + num2str(delta_nm) + " nm; 要求齿顶宽与槽顶宽 > " + num2str(2*delta_nm) + " nm");
+
+## ---------------------------------------------------------------------------
+## 7. 输出 n_effective_params.json（结构兼容旧版 + 新增 meta）
+## ---------------------------------------------------------------------------
+n_effective_params = [neff_thin, neff_thick, h_film, etch_depth, lambda_c];
+jsonsave("n_effective_params.json", n_effective_params);
+?("已写出 n_effective_params.json");
+
+## meta 信息写在同目录的文本文件里，便于人工核对是否过期
+fid = fopen("n_effective_params_meta.txt", "w");
+fprintf(fid, "source: FDE (GC_initial_params.lsf)\n");
+fprintf(fid, "lambda_c: %g\n", lambda_c);
+fprintf(fid, "height: %g\n", h_film);
+fprintf(fid, "etch_depth: %g\n", etch_depth);
+fprintf(fid, "box_sio2: %g\n", h_box);
+fprintf(fid, "polarization: %s\n", pol);
+fprintf(fid, "n_o: %g\n", n_o);
+fprintf(fid, "n_e: %g\n", n_e);
+fprintf(fid, "neff_thin: %g\n", neff_thin);
+fprintf(fid, "neff_thick: %g\n", neff_thick);
+fprintf(fid, "material: %s\n", mat_name);
+fprintf(fid, "material_method: %s\n", mat_method);
+fprintf(fid, "n_inplane: %g\n", n_inplane);
+fprintf(fid, "n_vert: %g\n", n_vert);
+fprintf(fid, "n_read_back_y: %g\n", n_y_read);
+fprintf(fid, "theta_tilt_deg: %g\n", theta_tilt);
+fclose(fid);
+?("已写出 n_effective_params_meta.txt");
+
+cd(current_dir);

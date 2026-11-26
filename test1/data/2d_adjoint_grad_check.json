@@ -1,0 +1,34 @@
+{
+  "n_teeth": 18,
+  "box_um": 4.7,
+  "theta_target_deg": 28.8,
+  "eps_um": 0.008,
+  "alpha_cal_real": 0.0,
+  "alpha_cal_imag": 0.0012022203528128958,
+  "edges_tested": {
+    "1": {
+      "fd_d_eta_per_um": -0.47831245366023245,
+      "adj_d_eta_per_um": -0.4865419611267695
+    },
+    "2": {
+      "fd_d_eta_per_um": -0.1796039988950851,
+      "adj_d_eta_per_um": -0.15352325495071184
+    },
+    "3": {
+      "fd_d_eta_per_um": 0.06856343672470913,
+      "adj_d_eta_per_um": 0.11343914056852122
+    },
+    "6": {
+      "fd_d_eta_per_um": 0.054422549824937466,
+      "adj_d_eta_per_um": 0.08396716094561507
+    },
+    "14": {
+      "fd_d_eta_per_um": -0.1730253068467462,
+      "adj_d_eta_per_um": -0.1755348667027909
+    }
+  },
+  "cosine_similarity": 0.9942330651226684,
+  "max_unseen_rel_err": 0.6545136298227541,
+  "all_signs_matched": true,
+  "passed": true
+}
